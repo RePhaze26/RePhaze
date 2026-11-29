@@ -1,12 +1,12 @@
 # RePhaze
 
-See and control which app opens each kind of file on your Mac. [rephaze.app](https://rephaze.app)
+See and control which app opens each kind of file on your Mac.
 
 RePhaze shows the default app for common file types and links, lets you change them, and keeps a log of every change, noting whether it was made in RePhaze or somewhere else.
 
-Source: https://github.com/RePhaze26/RePhaze · Website: https://rephaze.app · MIT License (see LICENSE)
+**Website:** [rephaze.app](https://rephaze.app) · **License:** MIT (see `LICENSE`) · **Security:** see `SECURITY.md`
 
-**Status: beta.** A signed, notarized download is coming soon (it's waiting on the Apple Developer account). Until then, build it yourself: install Apple's Command Line Tools (`xcode-select --install`, kept up to date, since RePhaze uses the latest Swift), then follow **Build and run** below. An app you build on your own Mac opens without a security warning. Feedback is welcome in [Issues](https://github.com/RePhaze26/RePhaze/issues).
+**Status: beta.** A signed, notarized download is coming soon. Until then, you can [build it yourself](#build-it-yourself) in a few minutes. Feedback is welcome in [Issues](https://github.com/RePhaze26/RePhaze/issues).
 
 **How it was made:** RePhaze was designed and directed by a person and written with Claude Opus 5.5, an AI model from Anthropic. Its security was checked in three reviews by a different AI model, Google's Gemini 4 Neon, with every finding fixed; it hasn't had an independent human audit. See `SECURITY.md` and `CHANGELOG.md`.
 
@@ -37,47 +37,29 @@ macOS has no way to stop an app from changing a default. RePhaze **watches and r
 
 ## Requirements
 
-- macOS 27 Golden Gate, based on current testing. The app is built for macOS 13 Ventura and later, but earlier versions haven't been tested yet. The confirmation behaviour described above applies on macOS 26.4 and later.
-- Either the full Xcode app or just the Command Line Tools (`xcode-select --install`).
+- macOS 27 Golden Gate, based on current testing. RePhaze is built for macOS 13 Ventura and later, but earlier versions haven't been tested yet. If you try one, please say how it went in [Issues](https://github.com/RePhaze26/RePhaze/issues). The confirmation behaviour described above applies on macOS 26.4 and later.
 
-## Build and run
+## Build it yourself
+
+You need Apple's developer tools: either Xcode or just the free Command Line Tools (`xcode-select --install`). Keep them up to date, since RePhaze uses the latest Swift.
 
 ```bash
-sh scripts/build-app.sh          # builds build/RePhaze.app for this Mac
+git clone https://github.com/RePhaze26/RePhaze.git
+cd RePhaze
+sh scripts/build-app.sh          # builds build/RePhaze.app
 open build/RePhaze.app
 ```
 
-`swift run` also works for quick testing, but notifications and Open at Login need the `.app` bundle.
+Or download the code with **Code → Download ZIP** and run the same build command inside the unzipped folder. Drag `build/RePhaze.app` to your Applications folder to keep it. An app you build on your own Mac opens without a security warning.
 
-## Installing on other Macs for testing
+`swift run` also works for a quick look, but notifications and Open at Login need the `.app` bundle.
 
-```bash
-sh scripts/make-dmg.sh               # build/RePhaze-<version>.dmg, for Apple silicon Macs
-sh scripts/make-dmg.sh --universal   # also runs on Intel Macs
-```
+## Known limitations
 
-Copy the `.dmg` to the other Mac (or a virtual machine), open it, and drag RePhaze onto Applications. Until the app is signed with a Developer ID and notarized, macOS blocks the first launch: try to open it once, then go to System Settings → Privacy & Security and click **Open Anyway**.
-
-Each build prints the DMG's SHA-256 checksum, for the release notes.
-
-### Release builds (signed and notarized)
-
-Once you have a Developer ID, the same script signs with the hardened runtime, then signs, notarizes and staples the DMG:
-
-```bash
-xcrun notarytool store-credentials rephaze-notary --apple-id YOU@example.com --team-id TEAMID   # once
-CODESIGN_IDENTITY="Developer ID Application: Your Name (TEAMID)" NOTARY_PROFILE=rephaze-notary sh scripts/make-dmg.sh
-```
-
-RePhaze needs no entitlements. Builds strip local symbols and map this Mac's folder paths out of the binary.
-
-### Publishing a release
-
-1. On GitHub, choose **Releases → Draft a new release**, tag it `v0.4.4` (the version), and paste that version's notes from `CHANGELOG.md`.
-2. Attach **`build/RePhaze.dmg`**, keeping that exact name, and add its SHA-256 to the notes.
-3. Publish. The website's Download buttons link to `releases/latest/download/RePhaze.dmg`, so they get the new version straight away. The versioned copy (`RePhaze-0.4.4.dmg`) stays in `build/` for your own records.
-
-Testing in virtual machines works well. On an Apple silicon Mac, apps like UTM or VirtualBuddy run macOS guests, and a fresh VM is an ideal clean Mac for first-launch testing. Take a snapshot before installing so you can reset. A VM on Apple silicon can't test Intel Macs; use Intel hardware for that. To see the first-launch block your users will see, download the DMG into the VM (for example from a cloud link) rather than dragging it in through a shared folder, because downloaded files are flagged and shared ones usually aren't.
+- **Not in the Mac App Store.** Changing default apps and watching for outside changes needs access that the App Store's sandbox doesn't allow, so RePhaze is distributed directly.
+- **Some files can't be cleared.** A file whose own-app setting uses an older storage format reports "Couldn't clear." Set it in Finder's Get Info instead.
+- **Folders aren't supported yet.** Select the files inside a folder in Finder and drop those instead.
+- **A file reset to its default may stay tied to that app.** If you later change the default for its type on File Types, check that the file still follows it.
 
 ## How it works
 
@@ -91,7 +73,7 @@ Testing in virtual machines works well. On an Apple silicon Mac, apps like UTM o
 | Files with their own app | A file whose app differs from its type's default, or that has the `com.apple.LaunchServices.OpenWith` attribute. Resetting sets the file to its type's default with `setDefaultApplication(at:toOpenFileAt:)`, removes that attribute, then checks the file really opens with the default. Removing the attribute alone wasn't enough in testing |
 | Find apps | Walk the app folders (read-only), and list every copy macOS offers for a type with `urlsForApplications(toOpen:)`, wherever it lives |
 
-Data lives in `~/Library/Application Support/Rephaze/`. Data from test builds named DefaultKeeper is copied over on first launch.
+RePhaze keeps its data in `~/Library/Application Support/Rephaze/` and makes no network connections.
 
 ### Project layout
 
@@ -123,13 +105,10 @@ scripts/build-app.sh, make-dmg.sh
 
 The views use a small `LocalState` helper instead of SwiftUI's `@State`, and pass plain `Binding` values instead of `@Binding`. In the macOS 27 SDK these are macros whose plugin only ships with full Xcode.
 
-## Later
+## Feedback and contributing
 
-- **Profiles for multiple users.** Default apps are stored per macOS user account. Ideas: share profiles between the accounts on one Mac, let an admin apply a profile to other accounts, and keep each person's profiles separate. Applying to another account means running as that user, so this needs investigating.
+Bug reports and ideas are welcome in [Issues](https://github.com/RePhaze26/RePhaze/issues). Please report security problems privately, as described in `SECURITY.md`. Pull requests are welcome too; for anything large, open an issue first so we can talk it through.
 
-## Known limits
+## License
 
-- **Not sandboxed.** RePhaze can't be sold in the Mac App Store. Distribute it with a Developer ID and notarization.
-- **Some files can't be cleared.** A file whose own-app setting uses an older storage format reports "Couldn't clear." Set it in Finder's Get Info instead.
-- **Folders aren't supported yet.** Select the files inside a folder in Finder and drop those instead.
-- **A file reset to its default may stay tied to that app.** If you later change the default for its type on File Types, check that file still follows it.
+MIT. See `LICENSE`.
