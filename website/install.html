@@ -22,7 +22,7 @@
   <div class="header-actions">
     <a class="version" href="https://github.com/RePhaze26/RePhaze/blob/main/CHANGELOG.md">v0.4.4 · Release notes</a>
     <a class="link-quiet" href="https://github.com/RePhaze26/RePhaze"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 7l-5 5 5 5"/><path d="M16 7l5 5-5 5"/></svg>GitHub</a>
-    <a class="btn btn-primary" href="https://github.com/RePhaze26/RePhaze/releases/latest/download/RePhaze.dmg"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="M7 10l5 5 5-5"/><path d="M5 20h14"/></svg>Download</a>
+    <a class="btn btn-primary" href="install.html#status"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="M7 10l5 5 5-5"/><path d="M5 20h14"/></svg>Get RePhaze</a>
     <button class="menu-toggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="sidebar"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h16"/></svg></button>
   </div>
 </header>
@@ -43,25 +43,21 @@
   <main id="main">
 <div class="content">
 <h1>Install RePhaze</h1>
-<p class="lead">RePhaze is a single app. It takes about a minute to install.</p>
-<div class="panel glass">
+<p class="lead">RePhaze is in beta. A ready-to-install download is coming soon; until then, you can build it yourself in a few minutes.</p>
+<div class="panel glass" id="status">
+  <p><strong>Download coming soon.</strong> The download will be signed and notarized by Apple, so it opens without warnings. That step is waiting on the Apple Developer account, and the download will appear here as soon as it&rsquo;s ready.</p>
   <p><strong>Requirements:</strong> macOS 27 Golden Gate (based on current testing). RePhaze is built to run on macOS 13 Ventura and later, but so far it has only been tested on macOS 27. If you try it on an earlier version, please <a href="https://github.com/RePhaze26/RePhaze/issues">let us know how it goes</a>.</p>
-  <p><a class="btn btn-primary" href="https://github.com/RePhaze26/RePhaze/releases/latest/download/RePhaze.dmg"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="M7 10l5 5 5-5"/><path d="M5 20h14"/></svg>Download the latest version</a></p>
+  <p class="actions"><a class="btn btn-primary" href="#build"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 7l-5 5 5 5"/><path d="M16 7l5 5-5 5"/></svg>Build it yourself</a> <a class="btn btn-ghost" href="https://github.com/RePhaze26/RePhaze"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 7l-5 5 5 5"/><path d="M16 7l5 5-5 5"/></svg>View on GitHub</a></p>
 </div>
-<h2>Steps</h2>
+<h2 id="build">Build it yourself</h2>
+<p>RePhaze is open source, so you can build the app from its code. You don&rsquo;t need a developer account, and an app you build on your own Mac opens without any security warning.</p>
 <ol class="steps">
-  <li><strong>Download the disk image</strong>The file is called <code>RePhaze-0.4.4.dmg</code>.</li>
-  <li><strong>Open it and drag RePhaze to Applications</strong>Then eject the disk image.</li>
-  <li><strong>Open RePhaze</strong>The first time, a welcome screen lets you choose how it behaves: where it appears, how often it checks, and what it logs.</li>
+  <li><strong>Install Apple&rsquo;s developer tools</strong>Open Terminal and run <code>xcode-select --install</code>, or install Xcode from the App Store. If you already have them, make sure they&rsquo;re up to date: RePhaze uses the latest Swift.</li>
+  <li><strong>Get the code</strong>On <a href="https://github.com/RePhaze26/RePhaze">GitHub</a>, choose <b>Code → Download ZIP</b> and unzip it, or run <code>git clone https://github.com/RePhaze26/RePhaze.git</code>.</li>
+  <li><strong>Build it</strong>In Terminal, go into the folder (for example <code>cd ~/Downloads/RePhaze-main</code>) and run <code>sh scripts/build-app.sh</code>. It takes a minute or two.</li>
+  <li><strong>Install and open</strong>Drag <code>build/RePhaze.app</code> to your Applications folder and open it. The first time, a welcome screen lets you choose how it behaves: where it appears, how often it checks, and what it logs.</li>
 </ol>
-<h2>If macOS says it can&rsquo;t verify the app</h2>
-<p>Until RePhaze is notarized by Apple, macOS will block it the first time you open it. To open it anyway:</p>
-<ol>
-  <li>Try to open RePhaze once, then close the message.</li>
-  <li>Open <strong>System Settings → Privacy &amp; Security</strong>.</li>
-  <li>Scroll down and click <strong>Open Anyway</strong> next to the message about RePhaze, then confirm.</li>
-</ol>
-<p>You only need to do this once.</p>
+<p class="note">Something not working, or have an idea? Feedback during the beta is especially welcome: <a href="https://github.com/RePhaze26/RePhaze/issues">open an issue on GitHub</a> or see <a href="help.html#contact">Help</a>.</p>
 <h2>About the &ldquo;Use&rdquo; and &ldquo;Keep&rdquo; prompts</h2>
 <p>Starting with macOS 26.4, macOS asks you to confirm whenever an app changes which app opens a file type, and that includes RePhaze. You&rsquo;ll see one prompt for each type you change. Choose <strong>Use</strong> to accept the change or <strong>Keep</strong> to leave it as it was. RePhaze can&rsquo;t skip these prompts, and it records it when you decline.</p>
 <h2>Uninstall</h2>

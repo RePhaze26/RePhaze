@@ -6,6 +6,8 @@ RePhaze shows the default app for common file types and links, lets you change t
 
 Source: https://github.com/RePhaze26/RePhaze · Website: https://rephaze.app · MIT License (see LICENSE)
 
+**Status: beta.** A signed, notarized download is coming soon (it's waiting on the Apple Developer account). Until then, build it yourself: install Apple's Command Line Tools (`xcode-select --install`, kept up to date, since RePhaze uses the latest Swift), then follow **Build and run** below. An app you build on your own Mac opens without a security warning. Feedback is welcome in [Issues](https://github.com/RePhaze26/RePhaze/issues).
+
 **How it was made:** RePhaze was designed and directed by a person and written with Claude Opus 5.5, an AI model from Anthropic. Its security was checked in three reviews by a different AI model, Google's Gemini 4 Neon, with every finding fixed; it hasn't had an independent human audit. See `SECURITY.md` and `CHANGELOG.md`.
 
 ## What it can and can't do
