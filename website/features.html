@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RePhaze — Features</title>
+<meta name="description" content="File types, single files, profiles, an activity log and an applications list: everything RePhaze does.">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#10131A">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta property="og:title" content="RePhaze — Features">
+<meta property="og:description" content="File types, single files, profiles, an activity log and an applications list: everything RePhaze does.">
+<meta property="og:image" content="assets/apple-touch-icon.png">
+<link rel="preload" href="assets/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header glass">
+  <a class="brand" href="index.html" aria-label="RePhaze home"><img src="assets/icon.svg" alt="" width="34" height="34"><span><b>Re</b>Phaze</span></a>
+  <div class="header-actions">
+    <a class="version" href="https://github.com/RePhaze26/RePhaze/blob/main/CHANGELOG.md">v0.4.4 · Release notes</a>
+    <a class="link-quiet" href="https://github.com/RePhaze26/RePhaze"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 7l-5 5 5 5"/><path d="M16 7l5 5-5 5"/></svg>GitHub</a>
+    <a class="btn btn-primary" href="https://github.com/RePhaze26/RePhaze/releases/latest/download/RePhaze.dmg"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="M7 10l5 5 5-5"/><path d="M5 20h14"/></svg>Download</a>
+    <button class="menu-toggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="sidebar"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h16"/></svg></button>
+  </div>
+</header>
+<div class="layout">
+  <aside class="sidebar glass" id="sidebar">
+    <nav aria-label="Site">
+      <div class="sidebar-label">REPHAZE</div>
+      <ul class="nav">
+<li><a href="index.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg>Overview</a></li>
+<li><a href="features.html" aria-current="page"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg>Features</a></li>
+<li><a href="install.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="M7 10l5 5 5-5"/><path d="M5 20h14"/></svg>Install</a></li>
+<li><a href="help.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .8-1 1.5v.7"/><path d="M12 17h.01"/></svg>Help</a></li>
+<li><a href="privacy.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/></svg>Privacy &amp; Security</a></li>
+<li><a href="about.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><path d="M12 8h.01"/></svg>About</a></li>
+      </ul>
+    </nav>
+  </aside>
+  <main id="main">
+<div class="content-wide">
+<h1>Features</h1>
+<p class="lead" style="max-width: 680px">RePhaze has five pages, one for each job. Nothing changes unless you change it: automatic restore and notifications are off until you turn them on.</p>
+<section class="feature" id="file-types">
+  <div class="feature-text">
+    <div class="eyebrow">File Types</div>
+    <h2>Choose the app for each file type and link</h2>
+    <p>File types are grouped into categories like documents, images, audio, video, code and web links. Pick an app from the dropdown: suggested apps first, then every other app that says it can open that type.</p>
+    <p>Use the <strong>Keep</strong> button on the types you care about. If another app takes one over, RePhaze can switch it back when automatic restore is on. Need a type that isn&rsquo;t listed? Add your own file extensions.</p>
+  </div>
+  <div class="feature-media"><div class="shot-placeholder" data-shot="assets/screens/file-types.png" data-alt="The RePhaze File Types page"><strong>[SCREENSHOT: FILE TYPES]</strong><span>Save as assets/screens/file-types.png</span></div></div>
+</section>
+<section class="feature" id="files">
+  <div class="feature-text">
+    <div class="eyebrow">Files</div>
+    <h2>Give a single file its own app</h2>
+    <p>Drag one or more files onto the Files page to choose the app that opens just those files, without changing the default for their type.</p>
+    <p>Changed your mind? Reset a file and it goes back to opening with the default app for its type.</p>
+  </div>
+  <div class="feature-media"><div class="shot-placeholder" data-shot="assets/screens/files.png" data-alt="The RePhaze Files page"><strong>[SCREENSHOT: FILES]</strong><span>Save as assets/screens/files.png</span></div></div>
+</section>
+<section class="feature" id="profiles">
+  <div class="feature-text">
+    <div class="eyebrow">Profiles</div>
+    <h2>Save your setup and apply it again</h2>
+    <p>Save your current defaults as a profile. Apply it later to put everything back after an install or update, with a preview first and an undo afterwards.</p>
+    <p>Profiles export as plain JSON files, so you can move them to another Mac, keep them in a backup, or edit them by hand. A profile holds default apps only, so applying one never changes your Keep choices or RePhaze&rsquo;s settings.</p>
+  </div>
+  <div class="feature-media"><div class="shot-placeholder" data-shot="assets/screens/profiles.png" data-alt="The RePhaze Profiles page"><strong>[SCREENSHOT: PROFILES]</strong><span>Save as assets/screens/profiles.png</span></div></div>
+</section>
+<section class="feature" id="activity">
+  <div class="feature-text">
+    <div class="eyebrow">Activity</div>
+    <h2>See every change</h2>
+    <p>The activity log records each change to your defaults: what changed, when, and which app it replaced. It also says whether the change was made in RePhaze or somewhere else. It reports facts, not guesses about which app was responsible.</p>
+    <p>Filter by changes made in or outside RePhaze, and export the log as a CSV. Entries are kept for 90 days by default; you can choose any number of days.</p>
+  </div>
+  <div class="feature-media"><div class="shot-placeholder" data-shot="assets/screens/activity.png" data-alt="The RePhaze Activity page"><strong>[SCREENSHOT: ACTIVITY]</strong><span>Save as assets/screens/activity.png</span></div></div>
+</section>
+<section class="feature" id="applications">
+  <div class="feature-text">
+    <div class="eyebrow">Applications</div>
+    <h2>See which apps open what, and where they live</h2>
+    <p>See every app that can open the file types RePhaze manages, and select one to see and change the types it&rsquo;s the default for.</p>
+    <p>Apps don&rsquo;t have to be in your Applications folder to become defaults. RePhaze shows where every copy lives (inside another app, a Library folder, Downloads, another drive or the Trash) and warns you when one of them is a default. You can also hide apps you never want suggested.</p>
+  </div>
+  <div class="feature-media"><div class="shot-placeholder" data-shot="assets/screens/applications.png" data-alt="The RePhaze Applications page"><strong>[SCREENSHOT: APPLICATIONS]</strong><span>Save as assets/screens/applications.png</span></div></div>
+</section>
+<h2>Settings</h2>
+<ul>
+  <li>Show RePhaze in the menu bar, the Dock, or both, and open it at login.</li>
+  <li>Check for changes continuously, on an interval, or once a day at a time you choose.</li>
+  <li>Get notified as soon as something changes, once a day as a summary, or not at all.</li>
+</ul>
+</div>
+  </main>
+</div>
+<footer class="site-footer glass">
+  <div class="credit">Designed by humans, built with Claude.</div>
+  <nav aria-label="Footer">
+    <a href="about.html#how-it-was-made">How RePhaze was made</a>
+    <a href="https://github.com/RePhaze26/RePhaze/blob/main/LICENSE">Open source · MIT License</a>
+  </nav>
+</footer>
+<script src="js/site.js" defer></script>
+</body>
+</html>

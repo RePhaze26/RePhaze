@@ -1,0 +1,18 @@
+# Build output
+.build/
+build/
+*.dmg
+*.zip
+
+# Xcode and SwiftPM leftovers
+.swiftpm/
+DerivedData/
+*.xcuserstate
+xcuserdata/
+
+# macOS
+.DS_Store
+
+# Secrets (never commit)
+.env
+.env.*
