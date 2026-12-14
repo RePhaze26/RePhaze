@@ -83,6 +83,8 @@ final class ProfileStore: ObservableObject {
         let listedName: String
         /// How many copies of the app are on this Mac.
         let copies: Int
+        /// Whether the app says it opens this type (listed, only broadly, or not at all).
+        var support: Support = .listed
 
         var id: String { spec.id }
         var targetURL: URL? { targetApp?.url }
@@ -107,9 +109,12 @@ final class ProfileStore: ObservableObject {
         /// A downloaded app that hasn't been opened (and checked by macOS) yet.
         var unopened: Bool { targetApp?.isUnopenedDownload ?? false }
 
+        /// The app doesn't list this type, so those files may not open in it.
+        var unlisted: Bool { targetApp != nil && support != .listed }
+
         /// Rows that need a look before applying: the app would come from an unusual place,
-        /// or hasn't been opened yet. They start unticked.
-        var needsReview: Bool { unusualLocation || unopened }
+        /// hasn't been opened yet, or doesn't list the type. They start unticked.
+        var needsReview: Bool { unusualLocation || unopened || unlisted }
     }
 
     /// Limits for imported files: real profiles are a few kilobytes.
@@ -187,10 +192,12 @@ final class ProfileStore: ObservableObject {
             guard let entry = byKey[spec.target.key] ?? byLabel[spec.label] else { continue }
             let copies = copiesByID[entry.app] ?? app.installedCopies(ofBundleID: entry.app)
             copiesByID[entry.app] = copies
+            let target = app.preferredCopy(among: copies, bundleID: entry.app)
             rows.append(PreviewRow(spec: spec, current: app.handlers[spec.target.key],
                                    targetBundleID: entry.app,
-                                   targetApp: app.preferredCopy(among: copies, bundleID: entry.app),
-                                   listedName: entry.appName, copies: copies.count))
+                                   targetApp: target,
+                                   listedName: entry.appName, copies: copies.count,
+                                   support: target.map { app.support($0, for: spec) } ?? .listed))
         }
         return rows
     }

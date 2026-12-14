@@ -2,6 +2,14 @@
 
 All notable changes to RePhaze. Versions before 0.4.4 were private builds.
 
+## 0.4.5 (build 27)
+
+- **Apps that can't open a type are flagged.** macOS lets you choose any app for any file type, even one that can't read it, such as QuickTime Player for WebM video. RePhaze now checks which types each app says it opens:
+  - App menus note apps that may not open a type, for example "QuickTime Player (may not open this type)" or "VLC (opens 5 of 6)".
+  - Setting a whole group with an app that lists only some of its types asks first, and by default sets only the types the app lists.
+  - Choosing an app for a type it doesn't list asks before going ahead, and the choice is logged.
+  - File Types rows, the Applications page and the profile preview point out types whose app may not open them. In a profile, those rows start unticked.
+
 ## 0.4.4 (build 26)
 
 First public beta, following three security reviews of the code by Google's Gemini 4 Neon (the app itself was written with Claude Opus 5.5).

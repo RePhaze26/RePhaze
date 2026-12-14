@@ -293,15 +293,91 @@ final class AppState: ObservableObject {
     /// - Parameter registerFirst: for an app picked in Finder, which macOS may not know yet.
     ///   It's registered only after the user confirms.
     func setDefault(_ app: AppInfo, for specs: [FileTypeSpec], registerFirst: Bool = false) async {
-        let count = specs.filter { handlers[$0.target.key]?.bundleID != app.bundleID }.count
-        guard count > 0 else { return }
-        let types = specs.count == 1 ? specs[0].label : "\(count) file types"
+        var targets = specs.filter { handlers[$0.target.key]?.bundleID != app.bundleID }
+        guard !targets.isEmpty else { return }
         guard ensureNotBusy() else { return }
+
+        // macOS accepts any app for any type, even one that can't read it (QuickTime Player
+        // for WebM video). Check what the app says it opens before changing anything.
+        let unlisted = targets.filter { support(app, for: $0) != .listed }
+        if !unlisted.isEmpty {
+            switch confirmUnlisted(app, unlisted: unlisted, total: targets.count) {
+            case .cancel:
+                return
+            case .onlyListed:
+                let skip = Set(unlisted.map(\.target.key))
+                targets.removeAll { skip.contains($0.target.key) }
+                addLog(LogEntry(kind: .userChange,
+                                title: "Left \(unlisted.map(\.label).joined(separator: ", ")) as \(unlisted.count == 1 ? "it was" : "they were")",
+                                detail: "\(app.name) doesn't list \(unlisted.count == 1 ? "this type" : "these types") among the ones it opens."))
+            case .all:
+                addLog(LogEntry(kind: .userChange,
+                                title: "Chose \(app.name) for \(unlisted.map(\.label).joined(separator: ", ")) anyway",
+                                detail: "\(app.name) doesn't list \(unlisted.count == 1 ? "this type" : "these types") among the ones it opens, so those files may not open in it."))
+            }
+            guard !targets.isEmpty else { return }
+        }
+
+        let count = targets.count
+        let types = count == 1 ? targets[0].label : "\(count) file types"
         guard confirmPrompts(count, title: "Set \(types) to open with \(app.name)?") else { return }
-        // A restore may have started while the confirmation was open.
+        // A restore may have started while the confirmations were open.
         guard ensureNotBusy() else { return }
         if registerFirst { DefaultApps.register(app.url) }
-        await apply(appURL: app.url, bundleID: app.bundleID, name: app.name, to: specs, kind: .userChange)
+        await apply(appURL: app.url, bundleID: app.bundleID, name: app.name, to: targets, kind: .userChange)
+    }
+
+    /// How clearly `app` says it opens this type: listed, only in a broad category, or not at all.
+    func support(_ app: AppInfo, for spec: FileTypeSpec) -> Support {
+        let offered = (candidates[spec.target.key] ?? []).contains { $0.bundleID == app.bundleID }
+        return DocumentSupport.support(of: app.url, for: spec.target, listedByMacOS: offered)
+    }
+
+    /// A short note for app menus: nil when the app lists every type, otherwise how many it lists.
+    func supportNote(_ app: AppInfo, for specs: [FileTypeSpec]) -> String? {
+        guard !specs.isEmpty else { return nil }
+        let listed = specs.filter { support(app, for: $0) == .listed }.count
+        if listed == specs.count { return nil }
+        if specs.count == 1 { return "may not open this type" }
+        return listed == 0 ? "may not open these types" : "opens \(listed) of \(specs.count)"
+    }
+
+    enum UnlistedChoice { case onlyListed, all, cancel }
+
+    /// Asks before using an app for types it doesn't list. With some types listed, the safe
+    /// choice (only those) is the default; with none listed, Cancel is.
+    private func confirmUnlisted(_ app: AppInfo, unlisted: [FileTypeSpec], total: Int) -> UnlistedChoice {
+        let alert = NSAlert()
+        alert.alertStyle = .warning
+        let lines = unlisted.prefix(12).map { spec -> String in
+            let reason = support(app, for: spec) == .general
+                ? "only covered by a general category, such as \u{201C}any movie\u{201D}"
+                : "not listed"
+            return "\u{2022} \(spec.description) (\(spec.label)): \(reason)"
+        }
+        let more = unlisted.count > 12 ? "\n\u{2026}and \(unlisted.count - 12) more" : ""
+        let explanation = "macOS lets you choose any app, but an app that doesn't list a type may not be able to open those files, or may show an error."
+        let listedCount = total - unlisted.count
+        if listedCount > 0 {
+            alert.messageText = "\u{201C}\(app.name)\u{201D} lists \(listedCount) of these \(total) file types"
+            alert.informativeText = "It doesn't list:\n" + lines.joined(separator: "\n") + more + "\n\n" + explanation
+            alert.addButton(withTitle: "Set the \(listedCount) It Lists")
+            alert.addButton(withTitle: "Set All \(total) Anyway")
+            alert.addButton(withTitle: "Cancel")
+            switch alert.runModal() {
+            case .alertFirstButtonReturn: return .onlyListed
+            case .alertSecondButtonReturn: return .all
+            default: return .cancel
+            }
+        } else {
+            alert.messageText = unlisted.count == 1
+                ? "\u{201C}\(app.name)\u{201D} may not open \(unlisted[0].description)"
+                : "\u{201C}\(app.name)\u{201D} may not open these file types"
+            alert.informativeText = lines.joined(separator: "\n") + more + "\n\n" + explanation
+            alert.addButton(withTitle: "Cancel")
+            alert.addButton(withTitle: "Use Anyway")
+            return alert.runModal() == .alertSecondButtonReturn ? .all : .cancel
+        }
     }
 
     func toggleKeep(for specs: [FileTypeSpec]) {
@@ -341,6 +417,7 @@ final class AppState: ObservableObject {
 
     func checkNow() {
         AppLocation.clearCache()
+        DocumentSupport.clearCache()
         refreshCandidates()
         checkForChanges(reason: .manual)
     }
@@ -812,6 +889,7 @@ final class AppState: ObservableObject {
         isScanning = false
         appCache.removeAll()
         AppLocation.clearCache()
+        DocumentSupport.clearCache()
         Storage.save(ScanCache(date: date, apps: found), to: "apps.json")
         refreshCandidates()
 

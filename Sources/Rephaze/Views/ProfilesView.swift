@@ -163,7 +163,7 @@ struct ApplyProfileSheet: View {
                     .font(.caption)
                     .foregroundStyle(.secondary)
                 if changing.contains(where: \.needsReview) {
-                    Text("Rows marked in orange use an app from outside your Applications folders, or one that hasn't been opened yet. They start unticked: tick them if that's the app you want.")
+                    Text("Rows marked in orange use an app from outside your Applications folders, one that hasn't been opened yet, or one that doesn't list that file type. They start unticked: tick them if that's the app you want.")
                         .font(.caption)
                         .foregroundStyle(.orange)
                         .fixedSize(horizontal: false, vertical: true)
@@ -233,6 +233,12 @@ struct ApplyProfileSheet: View {
                 if row.unopened {
                     Label("Downloaded but not opened yet, so macOS hasn't checked it", systemImage: "exclamationmark.triangle.fill")
                         .foregroundStyle(.orange)
+                }
+                if row.unlisted {
+                    Label("\(target.name) doesn't list \(row.spec.description), so these files may not open in it", systemImage: "exclamationmark.triangle.fill")
+                        .foregroundStyle(.orange)
+                        .lineLimit(1)
+                        .truncationMode(.tail)
                 }
                 if row.unusualLocation {
                     Label("From \(target.location.title): \(AppInfo.displayPath(target.url))", systemImage: "exclamationmark.triangle.fill")

@@ -368,6 +368,15 @@ struct AppTypesPanel: View {
                 Text(isDefault ? spec.description : "\(spec.description) · now opens with \(currentName)")
                     .font(.caption)
                     .foregroundStyle(.secondary)
+                let support = state.support(app, for: spec)
+                if support != .listed {
+                    Text(support == .general
+                         ? "\(app.name) only says it opens this kind of file in general, so it may not open this format"
+                         : "\(app.name) doesn't list this type, so these files may not open in it")
+                        .font(.caption)
+                        .foregroundStyle(.orange)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
             }
         }
         .toggleStyle(.checkbox)

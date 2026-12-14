@@ -113,6 +113,7 @@ struct FileTypesView: View {
 }
 
 struct HandlerRow: View {
+    @EnvironmentObject var state: AppState
     let title: String
     let subtitle: String
     let symbol: String?
@@ -135,6 +136,12 @@ struct HandlerRow: View {
                     .font(.caption)
                     .foregroundStyle(.secondary)
                     .lineLimit(1)
+                if let warning = mismatchWarning {
+                    Label(warning, systemImage: "exclamationmark.triangle.fill")
+                        .font(.caption)
+                        .foregroundStyle(.orange)
+                        .lineLimit(1)
+                }
             }
             Spacer(minLength: 12)
             AppPickerMenu(specs: specs, suggestedIDs: suggestedIDs)
@@ -151,6 +158,21 @@ struct HandlerRow: View {
             }
         }
         .padding(.vertical, 7)
+    }
+
+    /// Types whose current app doesn't list them, e.g. WebM video set to QuickTime Player.
+    private var mismatchWarning: String? {
+        let mismatched = specs.filter { spec in
+            guard let current = state.handlers[spec.target.key] else { return false }
+            return state.support(current, for: spec) != .listed
+        }
+        guard !mismatched.isEmpty else { return nil }
+        if specs.count == 1, let current = state.handlers[specs[0].target.key] {
+            return "\(current.name) may not open this type"
+        }
+        return mismatched.count == 1
+            ? "\(mismatched[0].label) uses an app that may not open it"
+            : "\(mismatched.count) types use an app that may not open them"
     }
 }
 
@@ -278,7 +300,7 @@ struct AppPickerMenu: View {
     @MainActor private func item(_ app: AppInfo, current: AppInfo?) -> some View {
         Toggle(isOn: Binding(get: { current?.bundleID == app.bundleID }, set: { _ in select(app) })) {
             Label {
-                Text(app.name)
+                Text(menuTitle(app, note: state.supportNote(app, for: specs)))
             } icon: {
                 Image(nsImage: IconCache.icon(for: app.url))
             }
@@ -354,7 +376,7 @@ struct AppSelectionMenu: View {
         Toggle(isOn: Binding(get: { chosen.wrappedValue?.bundleID == app.bundleID },
                              set: { _ in chosen.wrappedValue = app })) {
             Label {
-                Text(app.name)
+                Text(menuTitle(app, note: state.supportNote(app, for: specs)))
             } icon: {
                 Image(nsImage: IconCache.icon(for: app.url))
             }
@@ -373,6 +395,13 @@ struct AppSelectionMenu: View {
             chosen.wrappedValue = app
         }
     }
+}
+
+/// An app's name in a picker menu, with a short note when it doesn't list every type,
+/// e.g. "QuickTime Player (may not open this type)" or "VLC (opens 5 of 6)".
+func menuTitle(_ app: AppInfo, note: String?) -> String {
+    guard let note else { return app.name }
+    return "\(app.name) (\(note))"
 }
 
 /// The label of the app dropdown: a soft rounded box with the app's icon, its name and a chevron.
