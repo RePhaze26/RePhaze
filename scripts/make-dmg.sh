@@ -6,10 +6,11 @@
 # The result is build/RePhaze-<version>.dmg. Opening it shows RePhaze and a shortcut to
 # Applications: drag one onto the other to install.
 #
-# Until the app is signed with a Developer ID and notarized, other Macs block the first
-# launch. To open it: try once, then System Settings → Privacy & Security → Open Anyway.
+# Published releases are NOT notarized (RePhaze isn't in Apple's paid developer program).
+# Other Macs block the first launch; to open it: try once, then System Settings →
+# Privacy & Security → Open Anyway. The Install page on rephaze.app explains this.
 #
-# Release build (once you have a Developer ID):
+# Optional, for anyone with a Developer ID (e.g. a fork):
 #   1. Save notarization credentials once:
 #        xcrun notarytool store-credentials rephaze-notary --apple-id YOU@example.com --team-id TEAMID
 #   2. Build, sign, notarize and staple:

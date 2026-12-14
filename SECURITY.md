@@ -6,6 +6,10 @@ Please email **security@rephaze.app** rather than opening a public issue, so the
 
 You'll get a reply within a few days. RePhaze is a one-person project, so there's no bug bounty, but reporters are credited in the changelog if they'd like to be.
 
+## Downloads aren't notarized
+
+RePhaze releases aren't notarized by Apple, because it isn't distributed through Apple's paid developer program. Each GitHub release lists the SHA-256 checksum of `RePhaze.dmg`; compare it with `shasum -a 256 RePhaze.dmg` before opening. Building from source avoids the download entirely.
+
 ## Supported versions
 
 Only the latest release gets fixes.

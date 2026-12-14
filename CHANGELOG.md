@@ -2,6 +2,11 @@
 
 All notable changes to RePhaze. Versions before 0.4.4 were private builds.
 
+## 0.4.6 (build 28)
+
+- **Distribution:** RePhaze is now released as a download (`RePhaze.dmg` on GitHub Releases) that isn't notarized by Apple, with steps for opening it, or you can build it yourself. It's a free demonstration project and isn't part of Apple's paid developer program.
+- **Check for Updates** button at the bottom of the sidebar, showing the version you have. It opens the Install page on rephaze.app in your browser; RePhaze itself still never connects to the internet or checks anything on its own.
+
 ## 0.4.5 (build 27)
 
 - **Apps that can't open a type are flagged.** macOS lets you choose any app for any file type, even one that can't read it, such as QuickTime Player for WebM video. RePhaze now checks which types each app says it opens:

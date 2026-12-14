@@ -20,9 +20,9 @@
 <header class="site-header glass">
   <a class="brand" href="index.html" aria-label="RePhaze home"><img src="assets/icon.svg" alt="" width="34" height="34"><span><b>Re</b>Phaze</span></a>
   <div class="header-actions">
-    <a class="version" href="https://github.com/RePhaze26/RePhaze/blob/main/CHANGELOG.md">v0.4.5 · Release notes</a>
+    <a class="version" href="https://github.com/RePhaze26/RePhaze/blob/main/CHANGELOG.md">v0.4.6 · Release notes</a>
     <a class="link-quiet" href="https://github.com/RePhaze26/RePhaze"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 7l-5 5 5 5"/><path d="M16 7l5 5-5 5"/></svg>GitHub</a>
-    <a class="btn btn-primary" href="install.html#status"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="M7 10l5 5 5-5"/><path d="M5 20h14"/></svg>Get RePhaze</a>
+    <a class="btn btn-primary" href="https://github.com/RePhaze26/RePhaze/releases/latest/download/RePhaze.dmg"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="M7 10l5 5 5-5"/><path d="M5 20h14"/></svg>Download</a>
     <button class="menu-toggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="sidebar"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h16"/></svg></button>
   </div>
 </header>
@@ -43,21 +43,39 @@
   <main id="main">
 <div class="content">
 <h1>Install RePhaze</h1>
-<p class="lead">RePhaze is in beta. A ready-to-install download is coming soon; until then, you can build it yourself in a few minutes.</p>
+<p class="lead">There are two ways to get RePhaze: download the app, or build it yourself from its code. Both are free.</p>
 <div class="panel glass" id="status">
-  <p><strong>Download coming soon.</strong> The download will be signed and notarized by Apple, so it opens without warnings. That step is waiting on the Apple Developer account, and the download will appear here as soon as it&rsquo;s ready.</p>
   <p><strong>Requirements:</strong> macOS 27 Golden Gate (based on current testing). RePhaze is built to run on macOS 13 Ventura and later, but so far it has only been tested on macOS 27. If you try it on an earlier version, please <a href="https://github.com/RePhaze26/RePhaze/issues">let us know how it goes</a>.</p>
-  <p class="actions"><a class="btn btn-primary" href="#build"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 7l-5 5 5 5"/><path d="M16 7l5 5-5 5"/></svg>Build it yourself</a> <a class="btn btn-ghost" href="https://github.com/RePhaze26/RePhaze"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 7l-5 5 5 5"/><path d="M16 7l5 5-5 5"/></svg>View on GitHub</a></p>
+  <p class="actions"><a class="btn btn-primary" href="https://github.com/RePhaze26/RePhaze/releases/latest/download/RePhaze.dmg"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="M7 10l5 5 5-5"/><path d="M5 20h14"/></svg>Download RePhaze.dmg</a> <a class="btn btn-ghost" href="#build"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 7l-5 5 5 5"/><path d="M16 7l5 5-5 5"/></svg>Build it yourself</a></p>
+  <p class="note">Version 0.4.6. Not notarized by Apple: see <a href="#why">why</a>. Checksums and past versions are on the <a href="https://github.com/RePhaze26/RePhaze/releases">releases page</a>.</p>
 </div>
-<h2 id="build">Build it yourself</h2>
-<p>RePhaze is open source, so you can build the app from its code. You don&rsquo;t need a developer account, and an app you build on your own Mac opens without any security warning.</p>
+
+<h2 id="download">Option 1: Download</h2>
+<ol class="steps">
+  <li><strong>Download the disk image</strong>The file is called <code>RePhaze.dmg</code>.</li>
+  <li><strong>Optional: check the file</strong>In Terminal, run <code>shasum -a 256 ~/Downloads/RePhaze.dmg</code> and compare the result with the SHA-256 listed on the <a href="https://github.com/RePhaze26/RePhaze/releases">releases page</a>. If they match, the file is exactly the one that was published.</li>
+  <li><strong>Open it and drag RePhaze to Applications</strong>Then eject the disk image.</li>
+  <li><strong>Open RePhaze once</strong>macOS stops it and says it can&rsquo;t check RePhaze for malicious software. Click <b>Done</b>.</li>
+  <li><strong>Allow it in System Settings</strong>Open <b>System Settings → Privacy &amp; Security</b>, scroll down to <b>Security</b>, and click <b>Open Anyway</b> next to the message about RePhaze. The button appears for about an hour after you try to open the app. Confirm, and enter your Mac&rsquo;s password if asked.</li>
+  <li><strong>Done</strong>RePhaze opens, and from then on it opens normally. The first time, a welcome screen lets you choose how it behaves: where it appears, how often it checks, and what it logs. When you download a new version, you may need to repeat steps 4 and 5 once.</li>
+</ol>
+
+<h2 id="why">Why isn&rsquo;t RePhaze notarized?</h2>
+<div class="panel glass">
+  <p>Apple checks (&ldquo;notarizes&rdquo;) apps only for members of its paid Apple Developer Program. RePhaze is a free demonstration project, and it isn&rsquo;t distributed through that program. So Apple hasn&rsquo;t scanned this download, and macOS asks you to confirm before opening it.</p>
+  <p>What you can rely on instead: the code is public on <a href="https://github.com/RePhaze26/RePhaze">GitHub</a> for anyone to read; each release lists its SHA-256 checksum; and you can <a href="#build">build the app yourself</a> from that code, which avoids the warning entirely.</p>
+  <p>Apple&rsquo;s advice is to override this warning only for apps from a source you trust. If you&rsquo;d rather not, building it yourself is the better choice.</p>
+</div>
+
+<h2 id="build">Option 2: Build it yourself</h2>
+<p>RePhaze is open source, so you can build the app from its code. You don&rsquo;t need a developer account.</p>
 <ol class="steps">
   <li><strong>Install Apple&rsquo;s developer tools</strong>Open Terminal and run <code>xcode-select --install</code>, or install Xcode from the App Store. If you already have them, make sure they&rsquo;re up to date: RePhaze uses the latest Swift.</li>
   <li><strong>Get the code</strong>On <a href="https://github.com/RePhaze26/RePhaze">GitHub</a>, choose <b>Code → Download ZIP</b> and unzip it, or run <code>git clone https://github.com/RePhaze26/RePhaze.git</code>.</li>
   <li><strong>Build it</strong>In Terminal, go into the folder (for example <code>cd ~/Downloads/RePhaze-main</code>) and run <code>sh scripts/build-app.sh</code>. It takes a minute or two.</li>
-  <li><strong>Install and open</strong>Drag <code>build/RePhaze.app</code> to your Applications folder and open it. The first time, a welcome screen lets you choose how it behaves: where it appears, how often it checks, and what it logs.</li>
+  <li><strong>Install and open</strong>Drag <code>build/RePhaze.app</code> to your Applications folder and open it. An app you build on your own Mac opens straight away, without the security steps above.</li>
 </ol>
-<p class="note">Something not working, or have an idea? Feedback during the beta is especially welcome: <a href="https://github.com/RePhaze26/RePhaze/issues">open an issue on GitHub</a> or see <a href="help.html#contact">Help</a>.</p>
+<p class="note">Something not working, or have an idea? <a href="https://github.com/RePhaze26/RePhaze/issues">Open an issue on GitHub</a> or see <a href="help.html#contact">Help</a>.</p>
 <h2>About the &ldquo;Use&rdquo; and &ldquo;Keep&rdquo; prompts</h2>
 <p>Starting with macOS 26.4, macOS asks you to confirm whenever an app changes which app opens a file type, and that includes RePhaze. You&rsquo;ll see one prompt for each type you change. Choose <strong>Use</strong> to accept the change or <strong>Keep</strong> to leave it as it was. RePhaze can&rsquo;t skip these prompts, and it records it when you decline.</p>
 <h2>Uninstall</h2>

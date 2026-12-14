@@ -1,3 +1,4 @@
+import AppKit
 import SwiftUI
 
 enum SidebarItem: Hashable {
@@ -30,6 +31,9 @@ struct ContentView: View {
                         Label("Applications", systemImage: "square.grid.2x2")
                             .tag(SidebarItem.apps)
                     }
+                    .safeAreaInset(edge: .bottom, spacing: 0) {
+                        CheckForUpdatesButton()
+                    }
                     .navigationSplitViewColumnWidth(min: 190, ideal: 210)
                 } detail: {
                     switch selection.value ?? .fileTypes {
@@ -52,6 +56,46 @@ struct ContentView: View {
             WindowManager.openMain = { openWindow(id: "main") }
             WindowManager.updateDockIcon()
         }
+    }
+}
+
+/// Bottom of the sidebar. Opens the website's Install page in the browser; RePhaze itself
+/// still makes no network connections and never checks for anything on its own.
+struct CheckForUpdatesButton: View {
+    private static let installPage = URL(string: "https://rephaze.app/install.html")!
+
+    private var version: String? {
+        Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String
+    }
+
+    var body: some View {
+        VStack(spacing: 0) {
+            Divider()
+            Button {
+                NSWorkspace.shared.open(Self.installPage)
+            } label: {
+                HStack(spacing: 8) {
+                    Image(systemName: "arrow.down.circle")
+                        .foregroundStyle(Brand.signal)
+                        .frame(width: 18)
+                    VStack(alignment: .leading, spacing: 1) {
+                        Text("Check for Updates")
+                        if let version {
+                            Text("You have version \(version)")
+                                .font(.caption)
+                                .foregroundStyle(.secondary)
+                        }
+                    }
+                    Spacer(minLength: 0)
+                }
+                .contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+            .padding(.horizontal, 14)
+            .padding(.vertical, 10)
+            .help("Opens rephaze.app in your browser to see the latest version. RePhaze itself doesn't connect to the internet.")
+        }
+        .background(.bar)
     }
 }
 
