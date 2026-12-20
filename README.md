@@ -10,14 +10,13 @@ RePhaze shows the default app for common file types and links, lets you change t
 
 ## Installing the download
 
-RePhaze isn't notarized by Apple. Notarization requires membership in Apple's paid developer program, and RePhaze is a free demonstration project that isn't distributed through it. macOS will ask you to confirm the first time you open it:
+Downloads are signed with a Developer ID and notarized by Apple, so RePhaze installs like any other Mac app:
 
-1. Download `RePhaze.dmg` from the [latest release](https://github.com/RePhaze26/RePhaze/releases/latest). Optionally check it: `shasum -a 256 ~/Downloads/RePhaze.dmg` should match the SHA-256 in the release notes.
+1. Download `RePhaze.dmg` from the [latest release](https://github.com/RePhaze26/RePhaze/releases/latest).
 2. Open the disk image and drag RePhaze to Applications.
-3. Open RePhaze. macOS says it can't check it for malicious software; click **Done**.
-4. Go to **System Settings → Privacy & Security**, scroll to **Security**, and click **Open Anyway** next to the message about RePhaze (available for about an hour). Confirm and enter your password if asked.
+3. Open RePhaze. If macOS asks to confirm opening an app downloaded from the internet, click **Open**.
 
-After that it opens normally. A new version may need step 4 once more. If you'd rather not override the warning, build it yourself: an app built on your own Mac opens without it.
+Optional: `shasum -a 256 ~/Downloads/RePhaze.dmg` should match the SHA-256 in the release notes.
 
 **How it was made:** RePhaze was designed and directed by a person and written with Claude Opus 5.5, an AI model from Anthropic. Its security was checked in three reviews by a different AI model, Google's Gemini 4 Neon, with every finding fixed; it hasn't had an independent human audit. See `SECURITY.md` and `CHANGELOG.md`.
 

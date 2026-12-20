@@ -6,20 +6,21 @@
 # The result is build/RePhaze-<version>.dmg. Opening it shows RePhaze and a shortcut to
 # Applications: drag one onto the other to install.
 #
-# Published releases are NOT notarized (RePhaze isn't in Apple's paid developer program).
-# Other Macs block the first launch; to open it: try once, then System Settings →
-# Privacy & Security → Open Anyway. The Install page on rephaze.app explains this.
+# Published releases (from 0.4.7) are signed with a Developer ID and notarized.
+# Without the two variables below, the build is ad-hoc signed: fine for your own Mac,
+# but other Macs block its first launch (System Settings → Privacy & Security → Open Anyway).
 #
-# Optional, for anyone with a Developer ID (e.g. a fork):
+# Release build (Developer ID):
 #   1. Save notarization credentials once:
 #        xcrun notarytool store-credentials rephaze-notary --apple-id YOU@example.com --team-id TEAMID
 #   2. Build, sign, notarize and staple:
 #        CODESIGN_IDENTITY="Developer ID Application: Your Name (TEAMID)" \
-#        NOTARY_PROFILE=rephaze-notary scripts/make-dmg.sh
+#        NOTARY_PROFILE=rephaze-notary sh scripts/make-dmg.sh
+#   Build on a Mac-formatted drive (APFS): signing breaks on exFAT/FAT drives.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
-scripts/build-app.sh "${1:-}"
+bash scripts/build-app.sh "${1:-}"   # via bash: works even if the file lost its executable bit
 
 VERSION="$(/usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' Resources/Info.plist)"
 STAGE="build/dmg-stage"

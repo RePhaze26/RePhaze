@@ -2,6 +2,12 @@
 
 All notable changes to RePhaze. Versions before 0.4.4 were private builds.
 
+## 0.4.7 (build 29)
+
+- **Signed and notarized.** Downloads are now signed with a Developer ID and notarized by Apple, so RePhaze opens like any other Mac app, without the Open Anyway steps. The app itself is unchanged from 0.4.6.
+- Website, README and SECURITY.md updated to match.
+- Build scripts: `make-dmg.sh` runs `build-app.sh` through `bash`, so it works even where the script isn't marked executable.
+
 ## 0.4.6 (build 28)
 
 - **Distribution:** RePhaze is now released as a download (`RePhaze.dmg` on GitHub Releases) that isn't notarized by Apple, with steps for opening it, or you can build it yourself. It's a free demonstration project and isn't part of Apple's paid developer program.
